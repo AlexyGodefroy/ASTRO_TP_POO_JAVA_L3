@@ -16,7 +16,7 @@ public class Drone extends Engin implements Cartographe {
 
     public void cartographierZoneAvecAtmosphere(Zone zone, Corps_celeste corpsCeleste) {
         if (!corpsCeleste.getAtmosphere()) {
-            throw new IllegalArgumentException("Interdit : Impossible d'utiliser un drone sur un corps céleste sans atmosphère (" + corpsCeleste.getNom() + ").");
+            throw new IllegalArgumentException("Interdit : Impossible d'utiliser un drone sur un corps céleste sans atmosphère " );
         }
         
         if (!zone.isCartographieRealisee()) {
