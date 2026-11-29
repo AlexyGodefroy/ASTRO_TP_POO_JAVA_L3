@@ -1,24 +1,27 @@
 package fr.astro.uphf;
 
-public class Drone extends Engin{
-    private boolean cartographier;
+public class Drone extends Engin implements Cartographe {
 
-    public Drone(int idEngin, String nom, int position, Etat_engin etat, boolean cartographier){
+    public Drone(int idEngin, String nom, Coordonnees position, Etat_engin etat) {
         super(idEngin, nom, position, etat);
-        this.cartographier = cartographier;
     }
 
-    public boolean getcartographier(){ return this.cartographier;}
-    public void setcartographier(boolean cartographier){ this.cartographier = cartographier;}
-
-    public void donnerAB(Zone zone){
-        if (zone.isCartographieRealisee() == false ){
-            System.out.println("\n Drone " + getIdEngin() + " connue sous le nom de " + getNom() + " vous donne le point a de la carte  " + zone.getA() + " et vous donne le point b de la carte " + zone.getB() +".");
+    @Override
+    public void cartographierZone(Zone zone) {
+        if (!zone.isCartographieRealisee()) {
             zone.setCartographieRealisee(true);
-        }else{
-            System.out.println("\n L'acces au pont a et b de la carte est impossible ou déjà effectuer.");
+            zone.setExploreeParDrone(true);
         }
     }
 
-    
+    public void cartographierZoneAvecAtmosphere(Zone zone, Corps_celeste corpsCeleste) {
+        if (!corpsCeleste.getAtmosphere()) {
+            throw new IllegalArgumentException("Interdit : Impossible d'utiliser un drone sur un corps céleste sans atmosphère (" + corpsCeleste.getNom() + ").");
+        }
+        
+        if (!zone.isCartographieRealisee()) {
+            zone.setCartographieRealisee(true);
+            zone.setExploreeParDrone(true);
+        }
+    }
 }

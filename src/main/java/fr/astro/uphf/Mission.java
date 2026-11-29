@@ -28,7 +28,7 @@ public class Mission {
         this.zonesObjectifs = new ArrayList<>();
         
         if (corpsCeleste != null && corpsCeleste.getZones() != null) {
-            this.zonesObjectifs.addAll(corpsCeleste.getZones());
+            this.zonesObjectifs.addAll(corpsCeleste.getZones().values());
         }
         this.nombreTotalZonesInitial = this.zonesObjectifs.size();
     }

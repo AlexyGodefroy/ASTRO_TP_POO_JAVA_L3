@@ -6,6 +6,7 @@ public class Directeur_mission extends Personne{
     private int mission_reussies = 0;
     private int nbr_mission;
     private float budget_mission = 0;
+    private boolean dispo = true;
     public Directeur_mission(int idPersonne, String nom, String prenom, Genre genre, String tel,int nbr_mission) {
         super(nom, prenom, genre, tel);
         this.idDirecteur = prochainId();
@@ -26,7 +27,14 @@ public class Directeur_mission extends Personne{
     public int getmission_reussies(){return mission_reussies;}
     public void setnbr_mission(int nbr_mission){ this.nbr_mission = nbr_mission;}
     public int getnbr_misison(){ return nbr_mission;}
-
+    public void setdispo(){
+        if(nbr_mission == 3){
+            dispo = false;
+        }else{
+            dispo =true;
+        }
+    }
+    public boolean getdispo(){ return dispo;}
     public void calculer_budget(Mission mission){
         budget_mission = budget_mission + mission.getBudget();
 
