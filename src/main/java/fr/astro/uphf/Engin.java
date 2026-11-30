@@ -46,5 +46,5 @@ public abstract class Engin implements Deplacable{
     public Coordonnees getPosition() { return position; }
     public void setPosition(Coordonnees position) { this.position = position; }
     public Etat_engin getEtat() { return etat; }
-
+    public void setEtat(Etat_engin etat){ this.etat=etat;}
 }
